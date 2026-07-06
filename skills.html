@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Skills &amp; Expertise | Akas D Sujith</title>
+  <meta name="description" content="Management, strategy, decision science, and data analytics skills of Akas D Sujith. IPM student at IIM Jammu.">
+  <link rel="stylesheet" href="global.css">
+  <style>
+    .skills-wrapper {
+      padding-top: 8rem;
+      min-height: 100vh;
+    }
+    
+    .skills-intro {
+      margin-bottom: 4rem;
+      max-width: 700px;
+    }
+    
+    .skills-intro h1 {
+      font-size: 3rem;
+      font-weight: 800;
+      margin-bottom: 1rem;
+      letter-spacing: -0.02em;
+    }
+    
+    .skills-intro p {
+      color: var(--text-muted);
+      font-size: 1.1rem;
+    }
+    
+    /* Skill Card Details */
+    .skill-card-title {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+      color: var(--text-primary);
+    }
+    
+    .skill-item {
+      margin-bottom: 1.5rem;
+    }
+    
+    .skill-info {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.5rem;
+    }
+    
+    .skill-name {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--primary-dim);
+    }
+    
+    .skill-percentage {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+    
+    .skill-bar-track {
+      height: 4px;
+      background: var(--border-subtle);
+      border-radius: 2px;
+      overflow: hidden;
+      margin-bottom: 0.4rem;
+    }
+    
+    .skill-bar-fill {
+      height: 100%;
+      background: #ffffff;
+      border-radius: 2px;
+      width: 0%; /* Animated via GSAP */
+      box-shadow: 0 0 8px #ffffff;
+    }
+    
+    .skill-details {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    .hover-progress-bar {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0%;
+      height: 3px;
+      background: rgba(255, 255, 255, 0.6);
+      transition: none;
+      pointer-events: none;
+    }
+    
+    .skill-deck-card:hover .hover-progress-bar {
+      width: 100%;
+      transition: width 0.5s linear;
+    }
+    
+    /* Modal styles */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.85);
+      backdrop-filter: blur(15px);
+      -webkit-backdrop-filter: blur(15px);
+      z-index: 200;
+      opacity: 0;
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity var(--transition-smooth), visibility var(--transition-smooth);
+      padding: 1.5rem;
+      visibility: hidden;
+    }
+    
+    .modal-overlay.active {
+      opacity: 1;
+      pointer-events: auto;
+      visibility: visible;
+    }
+    
+    .modal-content {
+      background: rgba(15, 15, 15, 0.95);
+      border: 1px solid var(--border-primary);
+      border-radius: 24px;
+      max-width: 1200px;
+      width: 90%;
+      padding: 4.5rem;
+      position: relative;
+      transform: scale(0.9) translateY(20px);
+      transition: var(--transition-smooth);
+      box-shadow: 0 30px 60px rgba(0,0,0,0.8);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    
+    .modal-overlay.active .modal-content {
+      transform: scale(1) translateY(0);
+    }
+    
+    .close-btn {
+      position: absolute;
+      top: 1.5rem;
+      right: 1.5rem;
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      padding: 0.5rem;
+      transition: var(--transition-smooth);
+    }
+    
+    .close-btn:hover {
+      color: var(--text-primary);
+    }
+    
+    .close-btn svg {
+      width: 18px;
+      height: 18px;
+      stroke: currentColor;
+      stroke-width: 2.5;
+    }
+    
+    .modal-title {
+      font-family: var(--font-display);
+      font-size: 3rem;
+      font-weight: 800;
+      margin-bottom: 1.5rem;
+      color: var(--text-primary);
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+    
+    .modal-body {
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      margin-bottom: 2.5rem;
+      line-height: 1.7;
+    }
+    
+    @media (max-width: 768px) {
+      .modal-content {
+        padding: 2.5rem 1.5rem;
+        border-radius: 16px;
+      }
+      .modal-title {
+        font-size: 1.85rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Glassmorphism Header -->
+  <header class="global-header">
+    <div class="nav-container">
+      <a href="index.html" class="logo-link">
+        <img src="signature.png" alt="Akas D Sujith Signature" class="logo-signature">
+      </a>
+      <button class="mobile-nav-toggle" aria-label="Toggle menu">
+        <span></span>
+        <span></span>
+      </button>
+      <nav>
+        <ul class="nav-menu">
+          <li><a href="index.html" class="nav-link">About</a></li>
+          <li><a href="skills.html" class="nav-link active">Skills</a></li>
+          <li><a href="projects.html" class="nav-link">Projects</a></li>
+          <li><a href="internships.html" class="nav-link">Experience</a></li>
+          <li><a href="academic-journey.html" class="nav-link">Academic Journey</a></li>
+          <li><a href="cv.html" class="nav-link">CV</a></li>
+          <li><a href="linkedin.html" class="nav-link">LinkedIn</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Skills Content -->
+  <main class="skills-wrapper">
+    <div class="container">
+      <!-- Section Intro -->
+      <div class="skills-intro">
+        <span class="section-label">Capabilities Dashboard</span>
+        <h1 class="gradient-title">Skills &amp; Expertise</h1>
+        <p>A multi-disciplinary breakdown of my core competencies, balancing business management, data analytics tools, and decision systems.</p>
+      </div>
+      
+      <!-- Skills Columns -->
+      <div class="grid-3">
+        <!-- Column 1: Management & Strategy -->
+        <div class="glass-card">
+          <h2 class="skill-card-title">Management &amp; Strategy</h2>
+          
+          <div class="skill-item">
+            <div class="skill-info">
+              <span class="skill-name">Class Leadership &amp; Liaison</span>
+              <span class="skill-percentage">95%</span>
+            </div>
+            <div class="skill-bar-track">
+              <div class="skill-bar-fill" data-width="95%"></div>
+            </div>
+            <p class="skill-details">Served as Class Representative; managed communication logs, scheduling, and student-faculty relations.</p>
+          </div>
+          
+          <div class="skill-item">
+            <div class="skill-info">
+              <span class="skill-name">Event Logistics &amp; Planning</span>
+              <span class="skill-percentage">88%</span>
+            </div>
+            <div class="skill-bar-track">
+              <div class="skill-bar-fill" data-width="88%"></div>
+            </div>
+            <p class="skill-details">Coordinating school Annual Fest activities, timeline logs, volunteer duties, and resource execution.</p>
+          </div>
+          
+          <div class="skill-item">
+            <div class="skill-info">
+              <span class="skill-name">Presentation &amp; Speaking</span>
+              <span class="skill-percentage">85%</span>
+            </div>
+            <div class="skill-bar-track">
+              <div class="skill-bar-fill" data-width="85%"></div>
+            </div>
+            <p class="skill-details">Structuring strategic reports, presenting pitches, and representing school in state-level forums.</p>
+          </div>
+
+          <div class="skill-item">
+            <div class="skill-info">
+              <span class="skill-name">PR &amp; Corporate Networking</span>
+              <span class="skill-percentage">90%</span>
+            </div>
+            <div class="skill-bar-track">
+              <div class="skill-bar-fill" data-width="90%"></div>
+            </div>
+            <p class="skill-details">Fostering corporate connections and structuring guest interactions for Alumni Relations.</p>
+          </div>
+
+          <div class="skill-item">
+            <div class="skill-info">
+              <span class="skill-name">Team Coordination &amp; Mentorship</span>
+              <span class="skill-percentage">88%</span>
+            </div>
+            <div class="skill-bar-track">
+              <div class="skill-bar-fill" data-width="88%"></div>
+            </div>
+            <p class="skill-details">Supervising debate cohorts, conflict resolution, and student speech mentoring.</p>
+          </div>
+
+          <div class="skill-item">
+            <div class="skill-info">
+              <span class="skill-name">Strategic Marketing &amp; GTM</span>
+              <span class="skill-percentage">85%</span>
+            </div>
+            <div class="skill-bar-track">
+              <div class="skill-bar-fill" data-width="85%"></div>
+            </div>
+            <p class="skill-details">Planning branding structures, digital calendars, and promotion strategies for Empyrean Fest.</p>
+          </div>
+        </div>
+        
+        <!-- Column 2: Data Analytics & Tools -->
+        <div class="glass-card">
+          <h2 class="skill-card-title">Data Analytics &amp; Tools</h2>
+          
+          <div class="skill-item">
+            <div class="skill-info">
+              <span class="skill-name">SQL Database Operations</span>
+              <span class="skill-percentage">80%</span>
+            </div>
+            <div class="skill-bar-track">
+              <div class="skill-bar-fill" data-width="80%"></div>
+            </div>
+            <p class="skill-details">Structuring relational queries, managing records tables, and querying operational data logs.</p>
+          </div>
+          
+          <div class="skill-item">
+            <div class="skill-info">
+              <span class="skill-name">Python Programming</span>
+              <span class="skill-percentage">80%</span>
+            </div>
+            <div class="skill-bar-track">
+              <div class="skill-bar-fill" data-width="80%"></div>
+            </div>
+            <p class="skill-details">Logical scripting, algorithm calculations, data filtering, and decision analytics.</p>
+          </div>
+          
+          <div class="skill-item">
+            <div class="skill-info">
+              <span class="skill-name">Data Modeling &amp; Reporting</span>
+              <span class="skill-percentage">75%</span>
+            </div>
+            <div class="skill-bar-track">
+              <div class="skill-bar-fill" data-width="75%"></div>
+            </div>
+            <p class="skill-details">Logging quantitative metrics, analyzing spreadsheets, and charting business/operational trends.</p>
+          </div>
+
+          <div class="skill-item">
+            <div class="skill-info">
+              <span class="skill-name">Make Automation (Integromat)</span>
+              <span class="skill-percentage">82%</span>
+            </div>
+            <div class="skill-bar-track">
+              <div class="skill-bar-fill" data-width="82%"></div>
+            </div>
+            <p class="skill-details">Integrating data pipelines, webhooks, and cloud automation scripts via Make (formerly Integromat).</p>
+          </div>
+
+          <div class="skill-item">
+            <div class="skill-info">
+              <span class="skill-name">Python Automation Scripting</span>
+              <span class="skill-percentage">85%</span>
+            </div>
+            <div class="skill-bar-track">
+              <div class="skill-bar-fill" data-width="85%"></div>
+            </div>
+            <p class="skill-details">Building web scrapers, data cleaning pipelines, and automated reporting systems in Python.</p>
+          </div>
+        </div>
+        
+        <!-- Column 3: Decision Sciences & Core -->
+        <div class="glass-card">
+          <h2 class="skill-card-title">Decision Sciences &amp; Core</h2>
+          
+          <div class="skill-item">
+            <div class="skill-info">
+              <span class="skill-name">Advanced Mathematics</span>
+              <span class="skill-percentage">85%</span>
+            </div>
+            <div class="skill-bar-track">
+              <div class="skill-bar-fill" data-width="85%"></div>
+            </div>
+            <p class="skill-details">Calculus, algebraic structures, statistical models, and logical/analytical reasoning.</p>
+          </div>
+          
+          <div class="skill-item">
+            <div class="skill-info">
+              <span class="skill-name">Microeconomics Frameworks</span>
+              <span class="skill-percentage">80%</span>
+            </div>
+            <div class="skill-bar-track">
+              <div class="skill-bar-fill" data-width="80%"></div>
+            </div>
+            <p class="skill-details">Core market frameworks, supply-demand relationships, price dynamics, and consumer theory.</p>
+          </div>
+          
+          <div class="skill-item">
+            <div class="skill-info">
+              <span class="skill-name">Systems Prototyping</span>
+              <span class="skill-percentage">75%</span>
+            </div>
+            <div class="skill-bar-track">
+              <div class="skill-bar-fill" data-width="75%"></div>
+            </div>
+            <p class="skill-details">Basic microcontroller integrations (Arduino sensors, servo gates) representing physical automation logistics.</p>
+          </div>
+
+          <div class="skill-item">
+            <div class="skill-info">
+              <span class="skill-name">Quantitative Analysis</span>
+              <span class="skill-percentage">80%</span>
+            </div>
+            <div class="skill-bar-track">
+              <div class="skill-bar-fill" data-width="80%"></div>
+            </div>
+            <p class="skill-details">Formulating analytical frameworks for finance and trade simulation games (ATH Club).</p>
+          </div>
+
+          <div class="skill-item">
+            <div class="skill-info">
+              <span class="skill-name">Market Gap Analysis</span>
+              <span class="skill-percentage">82%</span>
+            </div>
+            <div class="skill-bar-track">
+              <div class="skill-bar-fill" data-width="82%"></div>
+            </div>
+            <p class="skill-details">Assessing market sectors, GTM structures, and consumer trends (Proinet wellness project).</p>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Specialized Automation Decks Section -->
+      <div class="skills-intro" style="margin-top: 5rem; margin-bottom: 2.5rem; max-width: 800px;">
+        <span class="section-label">Interactive Tool Decks</span>
+        <h2 class="gradient-title" style="font-size: 2.5rem; font-weight: 800; margin-bottom: 1rem; letter-spacing: -0.02em;">Specialized Automation Decks</h2>
+        <p>Hover over the decks for 0.5 seconds to expand detailed configurations and outcomes.</p>
+      </div>
+
+      <div class="grid-2" style="margin-bottom: 5rem;">
+        <!-- Tool Deck 1: Anti Gravity Make Automation -->
+        <div class="glass-card skill-deck-card" data-modal="modal-make-skill">
+          <span class="section-label badge-cyan" style="margin-bottom: 0.5rem; padding: 0.2rem 0.6rem; border-radius: 4px; display: inline-block;">Automation &amp; Integration</span>
+          <h2 class="project-title" style="font-size: 1.5rem; font-weight: 700; margin-bottom: 0.75rem; font-family: var(--font-display); color: var(--text-primary);">Anti Gravity Make Automation</h2>
+          <p style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.5; margin-bottom: 1.5rem;">
+            Advanced workflow automation architecture linking Google Antigravity SDK agents to Make (Integromat) webhooks and data routers.
+          </p>
+          <div class="pill-container" style="margin-bottom: 1.5rem;">
+            <span class="shared-pill">Make</span>
+            <span class="shared-pill">Antigravity SDK</span>
+            <span class="shared-pill">Webhooks</span>
+            <span class="shared-pill">API Integration</span>
+          </div>
+          <div class="project-cta" style="display: flex; align-items: center; gap: 0.5rem; font-weight: 600; font-size: 0.85rem; color: var(--primary-dim);">
+            View Details
+            <svg viewBox="0 0 24 24" style="width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.5;"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </div>
+          <div class="hover-progress-bar"></div>
+        </div>
+
+        <!-- Tool Deck 2: Python Automation Pipeline -->
+        <div class="glass-card skill-deck-card" data-modal="modal-python-skill">
+          <span class="section-label badge-cyan" style="margin-bottom: 0.5rem; padding: 0.2rem 0.6rem; border-radius: 4px; display: inline-block;">Software &amp; Scripts</span>
+          <h2 class="project-title" style="font-size: 1.5rem; font-weight: 700; margin-bottom: 0.75rem; font-family: var(--font-display); color: var(--text-primary);">Python Automation Pipeline</h2>
+          <p style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.5; margin-bottom: 1.5rem;">
+            Custom automation scripts for browser scraping, programmatic image operations, and spreadsheet database cleaning.
+          </p>
+          <div class="pill-container" style="margin-bottom: 1.5rem;">
+            <span class="shared-pill">Python</span>
+            <span class="shared-pill">Selenium</span>
+            <span class="shared-pill">Pandas</span>
+            <span class="shared-pill">Automation</span>
+          </div>
+          <div class="project-cta" style="display: flex; align-items: center; gap: 0.5rem; font-weight: 600; font-size: 0.85rem; color: var(--primary-dim);">
+            View Details
+            <svg viewBox="0 0 24 24" style="width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.5;"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </div>
+          <div class="hover-progress-bar"></div>
+        </div>
+      </div>
+
+      <!-- Areas of Interest Pills -->
+      <div class="glass-card" style="margin-top: 3rem; margin-bottom: 8rem;">
+        <span class="section-label">Future Focus</span>
+        <h2 class="skill-card-title" style="margin-bottom: 1rem;">Primary Areas of Interest</h2>
+        <div class="pill-container">
+          <span class="shared-pill">Strategic Management</span>
+          <span class="shared-pill">Operations &amp; Logistics</span>
+          <span class="shared-pill">Business Data Analytics</span>
+          <span class="shared-pill">Decision Sciences</span>
+          <span class="shared-pill">Microeconomics</span>
+          <span class="shared-pill">Systems Automation</span>
+          <span class="shared-pill">Fine Arts &amp; Design</span>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Modals Overlay Container -->
+  <!-- Modal 1: Make Automation -->
+  <div class="modal-overlay" id="modal-make-skill">
+    <div class="modal-content">
+      <button class="close-btn" aria-label="Close modal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+      <span class="section-label">Expanded View &middot; Automation</span>
+      <h3 class="modal-title">Anti Gravity Make Automation</h3>
+      <div class="modal-body">
+        <p style="margin-bottom: 1rem;">
+          <strong>Concept &amp; Goal:</strong> Creating automated, event-driven web triggers using the Google Antigravity SDK and Make (Integromat) to eliminate operational latency.
+        </p>
+        <p style="margin-bottom: 1rem;">
+          <strong>Implementation Details:</strong> Structured custom Make modules with webhooks, REST API endpoints, and JSON parsers to sync databases, spreadsheets, and chat notifications in real time.
+        </p>
+        <p>
+          <strong>Outcome:</strong> Replaced daily manual entries with automated cross-platform syncs, enabling instant logs management and automated report notifications.
+        </p>
+      </div>
+      <div class="pill-container">
+        <span class="shared-pill">Make</span>
+        <span class="shared-pill">Antigravity SDK</span>
+        <span class="shared-pill">Webhooks</span>
+        <span class="shared-pill">API Integration</span>
+        <span class="shared-pill">JSON Parsing</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 2: Python Automation Pipeline -->
+  <div class="modal-overlay" id="modal-python-skill">
+    <div class="modal-content">
+      <button class="close-btn" aria-label="Close modal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+      <span class="section-label">Expanded View &middot; Software Development</span>
+      <h3 class="modal-title">Python Automation Pipeline</h3>
+      <div class="modal-body">
+        <p style="margin-bottom: 1rem;">
+          <strong>Concept &amp; Goal:</strong> Developing one-click Python scripts to scrape web data, process raw images, and output clean PDF reports.
+        </p>
+        <p style="margin-bottom: 1rem;">
+          <strong>Implementation Details:</strong> Wrote modular Python programs utilizing Selenium for browser automation, Pillow for canvas-based image resizing and logo cropping, and Pandas for sheet manipulations.
+        </p>
+        <p>
+          <strong>Outcome:</strong> Designed a automated assets-cropping suite (leveraged to crop timeline profile logos) and reduced raw analytics report processing times.
+        </p>
+      </div>
+      <div class="pill-container">
+        <span class="shared-pill">Python</span>
+        <span class="shared-pill">Selenium</span>
+        <span class="shared-pill">Pandas</span>
+        <span class="shared-pill">Scripting</span>
+        <span class="shared-pill">Automation</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- GSAP and Lenis Scroll Smoothers -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.34/dist/lenis.min.js"></script>
+  <script>
+    // Smooth Scroll Initialisation
+    if (typeof Lenis !== 'undefined') {
+      const lenis = new Lenis({
+        duration: 1.1,
+        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+        smoothWheel: true
+      });
+      function raf(time) {
+        lenis.raf(time);
+        requestAnimationFrame(raf);
+      }
+      requestAnimationFrame(raf);
+    }
+
+    // Mobile Navigation Drawer Toggle
+    const mobileToggle = document.querySelector('.mobile-nav-toggle');
+    const navMenu = document.querySelector('.nav-menu');
+    mobileToggle.addEventListener('click', () => {
+      navMenu.classList.toggle('mobile-active');
+      mobileToggle.classList.toggle('active');
+    });
+
+    // Skills Animation
+    gsap.from('.skills-intro', { opacity: 0, y: 30, duration: 1 });
+    
+    // Animate progress bars on load
+    document.querySelectorAll('.skill-bar-fill').forEach(fill => {
+      const targetWidth = fill.getAttribute('data-width');
+      gsap.to(fill, {
+        width: targetWidth,
+        duration: 1.4,
+        ease: 'power3.out',
+        delay: 0.6
+      });
+    });
+
+    // Modal Triggers for Skill Decks
+    const skillCards = document.querySelectorAll('.skill-deck-card');
+    const overlays = document.querySelectorAll('.modal-overlay');
+    const closeButtons = document.querySelectorAll('.close-btn');
+
+    let activeCard = null;
+    let activeModal = null;
+
+    function openModal(card, targetModal) {
+      if (targetModal) {
+        targetModal.classList.add('active');
+        activeCard = card;
+        activeModal = targetModal;
+        window.addEventListener('scroll', closeAllModals, { passive: true });
+      }
+    }
+
+    function closeAllModals() {
+      overlays.forEach(overlay => overlay.classList.remove('active'));
+      activeCard = null;
+      activeModal = null;
+      window.removeEventListener('scroll', closeAllModals);
+    }
+
+    skillCards.forEach(card => {
+      card.addEventListener('click', () => {
+        const modalId = card.getAttribute('data-modal');
+        const targetModal = document.getElementById(modalId);
+        openModal(card, targetModal);
+      });
+    });
+
+    // Auto-expand all skill cards on 0.5-second hover
+    skillCards.forEach(card => {
+      let hoverTimeout;
+      card.addEventListener('mouseenter', () => {
+        hoverTimeout = setTimeout(() => {
+          const modalId = card.getAttribute('data-modal');
+          const targetModal = document.getElementById(modalId);
+          if (targetModal && !targetModal.classList.contains('active')) {
+            openModal(card, targetModal);
+          }
+        }, 500); // 500ms
+      });
+
+      card.addEventListener('mouseleave', () => {
+        clearTimeout(hoverTimeout);
+      });
+
+      card.addEventListener('click', () => {
+        clearTimeout(hoverTimeout);
+      });
+    });
+
+    // Close modal on hover-out of both the card and the modal content box
+    document.addEventListener('mousemove', (e) => {
+      if (!activeModal || !activeCard) return;
+
+      const cardRect = activeCard.getBoundingClientRect();
+      const modalContent = activeModal.querySelector('.modal-content');
+      const modalRect = modalContent.getBoundingClientRect();
+
+      const x = e.clientX;
+      const y = e.clientY;
+
+      // Check if cursor is inside card bounds (with 15px buffer)
+      const insideCard = (
+        x >= cardRect.left - 15 &&
+        x <= cardRect.right + 15 &&
+        y >= cardRect.top - 15 &&
+        y <= cardRect.bottom + 15
+      );
+
+      // Check if cursor is inside modal bounds (with 15px buffer)
+      const insideModal = (
+        x >= modalRect.left - 15 &&
+        x <= modalRect.right + 15 &&
+        y >= modalRect.top - 15 &&
+        y <= modalRect.bottom + 15
+      );
+
+      if (!insideCard && !insideModal) {
+        closeAllModals();
+      }
+    });
+
+    closeButtons.forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        closeAllModals();
+      });
+    });
+
+    overlays.forEach(overlay => {
+      overlay.addEventListener('click', (e) => {
+        if (e.target === overlay) {
+          closeAllModals();
+        }
+      });
+    });
+
+    // Close on Escape key
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeAllModals();
+      }
+    });
+  </script>
+</body>
+</html>
